@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TransportScape — DES Density &amp; Viscosity Prediction</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>TransportScape <span class="version-badge">1.0</span> <span class="subtitle">Density &amp; viscosity prediction for binary DES</span></h1>
+    <div class="credit">
+      <img src="/assets/ubu_iccram_logo.png" alt="Universidad de Burgos / ICCRAM" class="credit-logo" />
+      <span class="credit-text">Santiago Aparicio — Department of Chemistry / ICCRAM<br />University of Burgos, Spain</span>
+    </div>
+  </header>
+
+  <div id="errorBox" class="error-box hidden" style="margin: 10px 20px;"></div>
+  <div class="warning" style="margin: 10px 20px;">
+    Density uses a real, standard ideal (zero-excess-volume) mixing rule from
+    pure-component densities/molar masses -- a baseline that real DES are known to
+    deviate from. Viscosity is only reported for literature-characterized known
+    systems (reline, glyceline, ethaline): DES viscosity is dominated by hydrogen-bond
+    network effects with no reliable general a priori predictor, so this tool does not
+    fabricate a value for other HBA/HBD combinations. See the README for full caveats.
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>1. Hydrogen-bond acceptor (HBA)</h2>
+        <label>Compound <select id="hbaSelect"></select></label>
+        <div id="hbaStatus" class="type-status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>2. Hydrogen-bond donor (HBD)</h2>
+        <label>Compound <select id="hbdSelect"></select></label>
+        <div id="hbdStatus" class="type-status"></div>
+      </section>
+
+      <section class="panel">
+        <h2>3. Composition &amp; temperature</h2>
+        <label>HBA : HBD molar ratio
+          <div class="hkl-row">
+            <input type="number" id="ratio1" value="1" step="0.5" min="0" />
+            <input type="number" id="ratio2" value="2" step="0.5" min="0" />
+          </div>
+        </label>
+        <label>Temperature (K)
+          <input type="number" id="temperatureK" value="298.15" step="1" min="1" />
+        </label>
+      </section>
+
+      <button id="btnCompute">Predict density &amp; viscosity</button>
+    </aside>
+
+    <main class="main">
+      <section class="panel">
+        <h2>Results summary</h2>
+        <div id="resultsEmpty" class="hint">No calculation run yet.</div>
+        <div id="resultsSummary" class="hidden">
+          <div class="summary-table" id="summaryTable"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="knownSection">
+        <h2>Comparison against a real measured DES system</h2>
+        <div id="knownContent"></div>
+      </section>
+
+      <section class="panel hidden" id="viscosityNoteSection">
+        <h2>Viscosity note</h2>
+        <div id="viscosityNoteContent"></div>
+      </section>
+
+      <section class="panel hidden" id="plotsSection">
+        <h2>Viscosity vs. temperature</h2>
+        <div class="image-grid" id="plotsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
